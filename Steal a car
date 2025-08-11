@@ -1,0 +1,18 @@
+local tempt = 0
+
+while wait() do
+    tempt += 1
+    local txt = "Earnings"..tostring(tempt)
+    game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Server"):WaitForChild("LockGate"):FireServer()
+    print("🔒 BASE LOCKED 🔒")
+    if tempt <= 20 then
+    print("💵 coletado da posição", tempt)
+    local args = {
+            txt
+        }
+        game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Server"):WaitForChild("CollectEarnings"):FireServer(unpack(args))
+
+    else
+    tempt = 0
+    end
+end
